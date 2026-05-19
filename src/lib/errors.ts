@@ -16,7 +16,10 @@ export class HttpError extends BioscopeError {
 }
 
 export class RateLimitError extends BioscopeError {
-  constructor(public readonly retryAfterMs: number, public readonly host: string) {
+  constructor(
+    public readonly retryAfterMs: number,
+    public readonly host: string,
+  ) {
     super(`Rate limited by ${host}; retry in ${retryAfterMs}ms`);
   }
 }

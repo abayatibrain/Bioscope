@@ -23,6 +23,12 @@
   "hooks": {
     "PreToolUse": [
       {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": ".claude/hooks/block-protected-paths.sh" }
+        ]
+      },
+      {
         "matcher": "mcp__bioscope__.*",
         "hooks": [
           { "type": "command", "command": "node .claude/hooks/pre-tool-use.mjs" }
@@ -30,6 +36,12 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": ".claude/hooks/prettier-on-write.sh" }
+        ]
+      },
       {
         "matcher": "mcp__bioscope__.*",
         "hooks": [
