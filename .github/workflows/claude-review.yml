@@ -40,10 +40,13 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          DIFF=$(git diff "$BASE_SHA".."$HEAD_SHA")
-          REVIEW=$(claude -p "You are reviewing a pull request to bioscope, a TypeScript CLI that wraps cell biology APIs through a custom MCP server. Focus on: (1) correctness of API client mapping vs. upstream schemas, (2) MCP tool input validation, (3) cache + rate-limit + retry interactions, (4) error handling at boundaries. Output a concise markdown review with sections: Summary, Blocking issues, Suggestions, Nits. Here is the diff:
-
-\`\`\`diff
-$DIFF
-\`\`\`")
-          gh pr comment "$PR_NUMBER" --body "$REVIEW"
+          set -euo pipefail
+          git diff "$BASE_SHA".."$HEAD_SHA" > /tmp/pr.diff
+          {
+            printf '%s\n' "You are reviewing a pull request to bioscope, a TypeScript CLI that wraps cell biology APIs through a custom MCP server. Focus on: (1) correctness of API client mapping vs. upstream schemas, (2) MCP tool input validation, (3) cache + rate-limit + retry interactions, (4) error handling at boundaries. Output a concise markdown review with sections: Summary, Blocking issues, Suggestions, Nits. Here is the diff:"
+            printf '\n```diff\n'
+            cat /tmp/pr.diff
+            printf '\n```\n'
+          } > /tmp/pr.prompt
+          claude -p "$(cat /tmp/pr.prompt)" > /tmp/pr.review
+          gh pr comment "$PR_NUMBER" --body-file /tmp/pr.review
