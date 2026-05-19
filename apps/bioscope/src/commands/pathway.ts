@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { getPathway, getParticipants, pathwaysForProtein } from '../../clients/reactome.js';
+import { getPathway, getParticipants, pathwaysForProtein } from '../../../../src/clients/reactome.js';
 import { render } from '../output.js';
 
 export const pathwayCommand = new Command('pathway')

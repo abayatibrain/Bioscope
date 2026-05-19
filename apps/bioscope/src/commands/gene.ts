@@ -1,6 +1,6 @@
 import { Command } from 'commander';
-import { lookupSymbol } from '../../clients/ensembl.js';
-import { esearch, esummary } from '../../clients/ncbi.js';
+import { lookupSymbol } from '../../../../src/clients/ensembl.js';
+import { esearch, esummary } from '../../../../src/clients/ncbi.js';
 import { render } from '../output.js';
 
 export const geneCommand = new Command('gene')

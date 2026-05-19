@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { getEntry } from '../../clients/uniprot.js';
+import { getEntry } from '../../../../src/clients/uniprot.js';
 import { render } from '../output.js';
 
 export const proteinCommand = new Command('protein')

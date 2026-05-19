@@ -4,7 +4,7 @@
   "description": "Cell biology research assistant CLI — wraps UniProt, NCBI E-utilities, Ensembl REST, and Reactome via a custom MCP server.",
   "type": "module",
   "bin": {
-    "bioscope": "./dist/src/cli/index.js",
+    "bioscope": "./dist/apps/bioscope/src/index.js",
     "bioscope-mcp": "./dist/mcp-server/server.js"
   },
   "files": [
@@ -15,8 +15,9 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",
-    "start": "node dist/src/cli/index.js",
+    "start": "node dist/apps/bioscope/src/index.js",
     "mcp": "node dist/mcp-server/server.js",
+    "analyze": "node dist/apps/bioscope/src/index.js analyze",
     "agent": "node dist/src/agent/headless.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome check src mcp-server tests",

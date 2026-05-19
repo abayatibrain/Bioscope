@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { getHomology } from '../../clients/ensembl.js';
+import { getHomology } from '../../../../src/clients/ensembl.js';
 import { render } from '../output.js';
 
 export const orthologCommand = new Command('ortholog')

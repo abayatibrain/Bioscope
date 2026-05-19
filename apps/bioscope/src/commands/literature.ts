@@ -1,6 +1,6 @@
 import { Command } from 'commander';
-import { LITERATURE_REVIEWER_PROMPT } from '../../agent/prompts.js';
-import { runBioscopeQuery } from '../../agent/session.js';
+import { LITERATURE_REVIEWER_PROMPT } from '../../../../src/agent/prompts.js';
+import { runBioscopeQuery } from '../../../../src/agent/session.js';
 
 export const literatureCommand = new Command('literature')
   .description('Run the literature-reviewer agent on a PubMed query and synthesize findings')

@@ -1,0 +1,4 @@
+# Tumor-suppressor / DNA-damage triad — small input for sanity checks.
+TP53
+BRCA1
+MYC
