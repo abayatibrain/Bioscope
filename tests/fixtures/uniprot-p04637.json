@@ -7,11 +7,36 @@
   "genes": [{ "geneName": { "value": "TP53" } }],
   "organism": { "taxonId": 9606, "scientificName": "Homo sapiens" },
   "sequence": { "length": 393, "crc64": "AD5C149FD8106131" },
+  "comments": [
+    {
+      "commentType": "FUNCTION",
+      "texts": [
+        {
+          "value": "Multifunctional transcription factor that induces cell cycle arrest, DNA repair or apoptosis upon binding to its target DNA sequence."
+        }
+      ]
+    }
+  ],
   "features": [
-    { "type": "DOMAIN", "description": "DNA-binding", "location": { "start": { "value": 94 }, "end": { "value": 312 } } }
+    {
+      "type": "Region",
+      "description": "Transcription activation (acidic)",
+      "location": { "start": { "value": 1 }, "end": { "value": 44 } }
+    },
+    {
+      "type": "Region",
+      "description": "Interaction with DNA",
+      "location": { "start": { "value": 273 }, "end": { "value": 280 } }
+    },
+    {
+      "type": "Motif",
+      "description": "Nuclear export signal",
+      "location": { "start": { "value": 339 }, "end": { "value": 350 } }
+    }
   ],
   "uniProtKBCrossReferences": [
     { "database": "PDB", "id": "1TUP" },
-    { "database": "Ensembl", "id": "ENST00000269305" }
+    { "database": "Ensembl", "id": "ENST00000269305" },
+    { "database": "Reactome", "id": "R-HSA-69541" }
   ]
 }

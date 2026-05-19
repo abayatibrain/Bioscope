@@ -7,6 +7,8 @@ export interface UniProtEntry {
   geneNames: string[];
   organism: { taxonomyId: TaxonomyId; scientificName: string };
   sequence: { length: number; checksum: string; value?: string };
+  /** Concatenated FUNCTION comment text from UniProtKB (may be empty). */
+  function: string;
   features: UniProtFeature[];
   crossRefs: CrossRef[];
 }

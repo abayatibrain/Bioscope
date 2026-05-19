@@ -14,7 +14,17 @@ interface RawEntry {
   organism?: { taxonId?: number; scientificName?: string };
   sequence?: { length: number; molWeight?: number; crc64?: string; value?: string };
   features?: { type: string; description?: string; location: { start: { value: number }; end: { value: number } } }[];
+  comments?: { commentType?: string; texts?: { value?: string }[] }[];
   uniProtKBCrossReferences?: { database: string; id: string }[];
+}
+
+function extractFunction(raw: RawEntry): string {
+  const fn = (raw.comments ?? []).filter((c) => c.commentType === 'FUNCTION');
+  return fn
+    .flatMap((c) => c.texts ?? [])
+    .map((t) => t.value ?? '')
+    .filter(Boolean)
+    .join(' ');
 }
 
 function mapEntry(raw: RawEntry): UniProtEntry {
@@ -32,6 +42,7 @@ function mapEntry(raw: RawEntry): UniProtEntry {
       checksum: raw.sequence?.crc64 ?? '',
       ...(raw.sequence?.value !== undefined ? { value: raw.sequence.value } : {}),
     },
+    function: extractFunction(raw),
     features: (raw.features ?? []).map((f) => ({
       type: f.type,
       ...(f.description !== undefined ? { description: f.description } : {}),

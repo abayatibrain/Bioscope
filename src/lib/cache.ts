@@ -1,15 +1,16 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { env } from '../config/env.js';
 
 interface CacheEntry<T> {
   expiresAt: number;
   value: T;
 }
 
+// Read process.env directly (not via env()), so tests that mutate
+// BIOSCOPE_CACHE_DIR after module import are still honored.
 function cacheDir(): string {
-  return env().BIOSCOPE_CACHE_DIR ?? join(process.cwd(), '.bioscope', 'cache');
+  return process.env.BIOSCOPE_CACHE_DIR ?? join(process.cwd(), '.bioscope', 'cache');
 }
 
 function keyToPath(namespace: string, key: string): string {

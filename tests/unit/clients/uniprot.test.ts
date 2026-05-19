@@ -22,6 +22,19 @@ describe('UniProt client', () => {
     expect(entry.proteinName).toContain('p53');
     expect(entry.geneNames).toEqual(['TP53']);
     expect(entry.organism.taxonomyId).toBe(9606);
-    expect(entry.features[0]?.type).toBe('DOMAIN');
+  });
+
+  it('extracts FUNCTION comment text into entry.function', async () => {
+    const { getEntry } = await import('../../../src/clients/uniprot.js');
+    const entry = await getEntry('P04637');
+    expect(entry.function).toMatch(/transcription factor/i);
+  });
+
+  it('preserves current UniProt feature types (Region, Motif)', async () => {
+    const { getEntry } = await import('../../../src/clients/uniprot.js');
+    const entry = await getEntry('P04637');
+    const types = entry.features.map((f) => f.type);
+    expect(types).toContain('Region');
+    expect(types).toContain('Motif');
   });
 });
