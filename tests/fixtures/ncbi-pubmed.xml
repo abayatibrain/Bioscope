@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID>12345678</PMID>
+      <Article>
+        <ArticleTitle>Example TP53 study</ArticleTitle>
+        <Abstract><AbstractText>Sample abstract text.</AbstractText></Abstract>
+        <Journal><Title>J. Example Biol.</Title></Journal>
+        <AuthorList><Author><LastName>Doe</LastName><ForeName>Jane</ForeName></Author></AuthorList>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+</PubmedArticleSet>

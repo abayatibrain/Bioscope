@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Bash(npm *)",
+      "Bash(git *)",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "mcp__bioscope__uniprot_get",
+      "mcp__bioscope__uniprot_search",
+      "mcp__bioscope__ncbi_pubmed_search",
+      "mcp__bioscope__ncbi_gene_lookup",
+      "mcp__bioscope__ensembl_lookup",
+      "mcp__bioscope__ensembl_homology",
+      "mcp__bioscope__reactome_pathways_for_protein",
+      "mcp__bioscope__reactome_get_pathway"
+    ]
+  },
+  "mcpServers": {
+    "bioscope": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./dist/mcp/server.js"]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__bioscope__.*",
+        "hooks": [
+          { "type": "command", "command": "node .claude/hooks/pre-tool-use.mjs" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__bioscope__.*",
+        "hooks": [
+          { "type": "command", "command": "node .claude/hooks/post-tool-use.mjs" }
+        ]
+      }
+    ]
+  }
+}

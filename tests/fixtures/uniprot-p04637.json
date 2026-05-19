@@ -1,0 +1,17 @@
+{
+  "primaryAccession": "P04637",
+  "uniProtkbId": "P53_HUMAN",
+  "proteinDescription": {
+    "recommendedName": { "fullName": { "value": "Cellular tumor antigen p53" } }
+  },
+  "genes": [{ "geneName": { "value": "TP53" } }],
+  "organism": { "taxonId": 9606, "scientificName": "Homo sapiens" },
+  "sequence": { "length": 393, "crc64": "AD5C149FD8106131" },
+  "features": [
+    { "type": "DOMAIN", "description": "DNA-binding", "location": { "start": { "value": 94 }, "end": { "value": 312 } } }
+  ],
+  "uniProtKBCrossReferences": [
+    { "database": "PDB", "id": "1TUP" },
+    { "database": "Ensembl", "id": "ENST00000269305" }
+  ]
+}
