@@ -51,6 +51,27 @@ export async function getEntry(accession: string): Promise<UniProtEntry> {
   return mapEntry(raw);
 }
 
+export async function resolveSymbolToAccession(
+  symbol: string,
+  taxonomyId = 9606,
+): Promise<string | undefined> {
+  const raw = await apiFetch<{ results: { primaryAccession: string }[] }>(
+    API_BASE_URLS.uniprot,
+    {
+      api: 'uniprot',
+      host: HOST,
+      path: '/uniprotkb/search',
+      query: {
+        query: `gene_exact:${symbol} AND organism_id:${taxonomyId} AND reviewed:true`,
+        size: 1,
+        fields: 'accession',
+        format: 'json',
+      },
+    },
+  );
+  return raw.results[0]?.primaryAccession;
+}
+
 export async function searchProteins(
   query: string,
   limit = 25,

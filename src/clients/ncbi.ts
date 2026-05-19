@@ -47,8 +47,20 @@ export async function esummary(db: NcbiDatabase, ids: string[]): Promise<ESummar
   });
 }
 
-export async function searchPubmed(query: string, retmax = 20): Promise<PubmedArticle[]> {
-  const search = await esearch('pubmed', query, retmax);
+export async function getPaperAbstract(pmid: string): Promise<{ pmid: string; abstract: string }> {
+  const text = await apiFetch<string>(API_BASE_URLS.ncbi, {
+    api: 'ncbi',
+    host: HOST,
+    path: 'efetch.fcgi',
+    query: { db: 'pubmed', id: pmid, rettype: 'abstract', retmode: 'text', ...commonQuery() },
+    acceptJson: false,
+  });
+  return { pmid, abstract: text.trim() };
+}
+
+export async function searchPubmed(query: string, retmax = 20, sinceYear?: number): Promise<PubmedArticle[]> {
+  const term = sinceYear ? `${query} AND ${sinceYear}:3000[dp]` : query;
+  const search = await esearch('pubmed', term, retmax);
   const summaries = await esummary('pubmed', search.ids);
   return summaries.map((s) => ({
     pmid: s.uid,

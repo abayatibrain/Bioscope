@@ -10,8 +10,8 @@ features, respect the layer boundaries: never reach from `clients/` into
 1. `src/config/`, `src/types/` — pure values + interfaces, no I/O
 2. `src/lib/` — HTTP, cache, retry, rate-limit, logger, errors
 3. `src/clients/` — typed wrappers around each upstream API
-4. `src/mcp/` — MCP tool surface (uses clients only)
-5. `src/agent/` — Agent SDK runtime (uses MCP server as a child process)
+4. `mcp-server/` — MCP tool surface (uses clients only); ships as the `bioscope-mcp` bin
+5. `src/agent/` — Agent SDK runtime (spawns `mcp-server` as a child process)
 6. `src/cli/` — Commander-based CLI (uses clients + agent)
 
 ## Conventions
@@ -25,12 +25,12 @@ features, respect the layer boundaries: never reach from `clients/` into
   import time.
 
 ## Adding a new MCP tool
-1. Add a Zod schema in `src/mcp/schemas.ts`.
+1. Add a Zod schema in `mcp-server/schemas.ts`.
 2. Add a client method in `src/clients/<api>.ts` if needed.
-3. Register the tool in `src/mcp/tools/<api>-tools.ts`.
-4. Add the tool name to the `allowedTools` array in `src/agent/session.ts`.
+3. Register the tool in `mcp-server/tools/<api>.ts`.
+4. Add the tool name to the `BIOSCOPE_TOOLS` array in `src/agent/session.ts`.
 5. Add the tool name to `permissions.allow` in `.claude/settings.json`.
-6. Write a unit test for the schema in `tests/unit/mcp/server.test.ts`.
+6. Write a unit test for the schema in `mcp-server/tests/schemas.test.ts`.
 
 ## Hook contracts
 - `.claude/hooks/pre-tool-use.mjs` — reads JSON payload on stdin, exits 2 to block.

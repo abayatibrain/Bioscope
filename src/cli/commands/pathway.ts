@@ -5,14 +5,15 @@ import { render } from '../output.js';
 export const pathwayCommand = new Command('pathway')
   .description('Reactome pathway lookup — accepts a stable ID or a UniProt accession')
   .argument('<id>', 'Reactome stable ID (R-HSA-...) or UniProt accession')
-  .option('--species <name>', 'species filter for protein lookup', 'Homo sapiens')
+  .option('-t, --taxonomy <id>', 'NCBI taxonomy id (optional species filter)')
   .option('-f, --format <format>', 'json | table | markdown', 'markdown')
-  .action(async (id: string, opts: { species: string; format: 'json' | 'table' | 'markdown' }) => {
+  .action(async (id: string, opts: { taxonomy?: string; format: 'json' | 'table' | 'markdown' }) => {
     if (/^R-[A-Z]{3}-\d+$/.test(id)) {
       const [pathway, participants] = await Promise.all([getPathway(id), getParticipants(id)]);
       process.stdout.write(render({ pathway, participants }, opts.format) + '\n');
     } else {
-      const pathways = await pathwaysForProtein(id, opts.species);
+      const tax = opts.taxonomy ? Number(opts.taxonomy) : undefined;
+      const pathways = await pathwaysForProtein(id, tax);
       process.stdout.write(render(pathways, opts.format) + '\n');
     }
   });

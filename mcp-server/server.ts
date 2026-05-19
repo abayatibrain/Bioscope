@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { logger } from '../lib/logger.js';
-import { registerEnsemblTools } from './tools/ensembl-tools.js';
-import { registerNcbiTools } from './tools/ncbi-tools.js';
-import { registerReactomeTools } from './tools/reactome-tools.js';
-import { registerUniProtTools } from './tools/uniprot-tools.js';
+import { logger } from '../src/lib/logger.js';
+import { registerEnsemblTools } from './tools/ensembl.js';
+import { registerNcbiTools } from './tools/ncbi.js';
+import { registerReactomeTools } from './tools/reactome.js';
+import { registerUniProtTools } from './tools/uniprot.js';
 
 async function main(): Promise<void> {
   const server = new McpServer({ name: 'bioscope', version: '0.1.0' });

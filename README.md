@@ -36,20 +36,22 @@ bioscope ortholog TP53 --target mouse    # Ensembl orthologs
 
 ## MCP server
 
-`bioscope-mcp` is a stdio MCP server exposing eight tools:
+`bioscope-mcp` (sources in [`mcp-server/`](mcp-server/)) is a stdio MCP server
+exposing seven tools:
 
 | Tool | Purpose |
 |---|---|
-| `uniprot_get` | Fetch UniProt entry by accession |
-| `uniprot_search` | Search UniProtKB |
-| `ncbi_pubmed_search` | Search PubMed |
-| `ncbi_gene_lookup` | NCBI Gene lookup by symbol + taxonomy |
-| `ensembl_lookup` | Ensembl gene lookup by symbol |
-| `ensembl_homology` | Orthologues via Ensembl Compara |
-| `reactome_pathways_for_protein` | Pathways containing a UniProt accession |
-| `reactome_get_pathway` | Pathway + participants by stable ID |
+| `lookup_uniprot` | Fetch a UniProt entry by accession |
+| `search_uniprot` | Search UniProtKB |
+| `get_gene_info` | NCBI Gene lookup by symbol + species |
+| `search_pubmed` | Search PubMed (optional `since_year`) |
+| `get_paper_abstract` | Full abstract text by PMID |
+| `find_pathways` | Reactome pathways for a gene symbol (via UniProt) |
+| `get_ensembl_gene` | Ensembl gene lookup by symbol |
 
-It's wired into Claude Code via [`.claude/settings.json`](.claude/settings.json).
+Registered for Claude Code via [`.mcp.json`](.mcp.json) and
+[`.claude/settings.json`](.claude/settings.json). Per-tool schemas:
+[`mcp-server/README.md`](mcp-server/README.md).
 
 ## Claude Code integration
 

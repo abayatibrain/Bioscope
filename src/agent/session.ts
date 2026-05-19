@@ -6,6 +6,16 @@ export interface BioscopeQueryOptions {
   maxTurns?: number;
 }
 
+export const BIOSCOPE_TOOLS = [
+  'mcp__bioscope__lookup_uniprot',
+  'mcp__bioscope__search_uniprot',
+  'mcp__bioscope__get_gene_info',
+  'mcp__bioscope__search_pubmed',
+  'mcp__bioscope__get_paper_abstract',
+  'mcp__bioscope__find_pathways',
+  'mcp__bioscope__get_ensembl_gene',
+] as const;
+
 export async function* runBioscopeQuery(opts: BioscopeQueryOptions): AsyncIterable<string> {
   const stream = query({
     prompt: opts.prompt,
@@ -15,19 +25,11 @@ export async function* runBioscopeQuery(opts: BioscopeQueryOptions): AsyncIterab
       mcpServers: {
         bioscope: {
           type: 'stdio',
-          command: 'bioscope-mcp',
+          command: 'node',
+          args: ['./dist/mcp-server/server.js'],
         },
       },
-      allowedTools: [
-        'mcp__bioscope__uniprot_get',
-        'mcp__bioscope__uniprot_search',
-        'mcp__bioscope__ncbi_pubmed_search',
-        'mcp__bioscope__ncbi_gene_lookup',
-        'mcp__bioscope__ensembl_lookup',
-        'mcp__bioscope__ensembl_homology',
-        'mcp__bioscope__reactome_pathways_for_protein',
-        'mcp__bioscope__reactome_get_pathway',
-      ],
+      allowedTools: [...BIOSCOPE_TOOLS],
     },
   });
 

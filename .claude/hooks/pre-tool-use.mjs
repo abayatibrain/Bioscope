@@ -20,7 +20,7 @@ const name = payload.tool_name ?? '';
 const input = payload.tool_input ?? {};
 
 // Guard: oversized PubMed pulls
-if (name === 'mcp__bioscope__ncbi_pubmed_search') {
+if (name === 'mcp__bioscope__search_pubmed') {
   const retmax = Number(input.retmax ?? 0);
   if (retmax > 100) {
     process.stderr.write(`bioscope: refusing pubmed retmax=${retmax} (>100). Narrow your query.\n`);
