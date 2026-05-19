@@ -1,0 +1,76 @@
+name: Bioscope gene-list review
+
+on:
+  pull_request:
+    paths:
+      - 'examples/gene-lists/*.txt'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Discover changed gene-list files
+        id: changed
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "$BASE_SHA" "$HEAD_SHA" \
+            | grep -E '^examples/gene-lists/.+\.txt$' || true)
+          echo "files<<EOF" >> "$GITHUB_OUTPUT"
+          printf '%s\n' "$files" >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Run /explain-gene analysis on changed files
+        if: steps.changed.outputs.files != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED_FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          set -euo pipefail
+          comment=$'### bioscope gene-list review\n\n'
+          comment+=$'Triggered by changes to:\n'
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            comment+="- \`$f\`"$'\n'
+          done <<< "$CHANGED_FILES"
+          comment+=$'\n---\n\n'
+
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            genes=$(grep -Ev '^\s*(#|$)' "$f" | tr '\n' ' ')
+            prompt="For each gene symbol in this list, run the /explain-gene slash command (chain mcp__bioscope__get_gene_info, mcp__bioscope__find_pathways, mcp__bioscope__search_pubmed with since_year=2020). Produce one combined markdown report with one ## section per gene. Genes: ${genes}"
+            section=$(claude -p "$prompt" --output-format text --max-turns 30 || echo "_(bioscope: claude -p failed for $f)_")
+            comment+="## File: \`$f\`"$'\n\n'
+            comment+="$section"$'\n\n---\n\n'
+          done <<< "$CHANGED_FILES"
+
+          # gh pr comment reads body from --body-file to handle multi-line safely
+          printf '%s' "$comment" > /tmp/bioscope-comment.md
+          gh pr comment "$PR_NUMBER" --body-file /tmp/bioscope-comment.md
